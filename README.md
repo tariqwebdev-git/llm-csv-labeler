@@ -22,10 +22,10 @@ Your `.venv`, `.env` key and `cache.db` (saved results) stay in place. Only the 
 ```bash
 cd ~/Downloads
 rm -rf llm-csv-labeler                                  # any copy left from an earlier update
-unzip -o llm-csv-labeler-v1.2.0.zip                     # the exact name: older zips are ignored
+unzip -o llm-csv-labeler-v1.2.1.zip                     # the exact name: older zips are ignored
 cd ~/Code/llm-csv-labeler                               # your app folder (e.g. ~/Documents/llm-csv-labeler)
 ditto ~/Downloads/llm-csv-labeler .                     # copies the new files over the old ones
-ls labeler/theme_coverage.py                            # check: prints the file name in 1.2.0
+grep -c "always two" ui/page_style.css                  # check: prints 1 in 1.2.1 (0 means old files)
 uv pip install --python .venv -r requirements.txt       # only changed packages
 .venv/bin/python -m streamlit run app.py
 ```
@@ -44,7 +44,7 @@ The top bar stays in view: the file and text column on the left, the API key sta
    A short column name is suggested, and you can edit it. Click **Add** and the query becomes a **card**.
 4. **Test (20 rows)** shows which rows matched and which didn't, with confidence and cost (click the result line to open it). If the results look wrong, click **Edit**, reword the query and test again.
 5. **Run** labels every row. A progress bar shows the batches; with Claude it then shows *Re-checking the rows Claude was unsure about* while those rows are asked again. The card then shows one line: "X of Y matched, Z not labelled", the cost and the time.
-6. **Add more queries** as needed. Each one gets its own card and its own columns. The card header shows the number of matches (e.g. *traffic_accidents: 45 matches*), also when the card is collapsed: click the arrow next to its name to collapse it to one line. On a wide screen the cards sit in two columns (change `36rem` in `ui/page_style.css` to adjust when the second column appears).
+6. **Add more queries** as needed. Each one gets its own card and its own columns. The card header shows the number of matches (e.g. *traffic_accidents: 45 matches*), also when the card is collapsed: click the arrow next to its name to collapse it to one line. The cards sit in two columns, also on a laptop screen; only on a very narrow window do they fall back to one (set in `ui/page_style.css`).
 7. **See a query's rows in the sidebar:** click the sidebar icon on the right of a card (after a Test or Run). The sidebar then lists that query's rows with its label and confidence, with the matched rows highlighted in green. Click × to go back to all answers. (To get filter buttons instead, All / Matched / Not matched / Not labelled, set `SIDEBAR_FILTER_BUTTONS = True` in `labeler/config.py`.) Answers in the sidebar sit on white cells, for easy reading.
    **No match yet:** above the list, switch from **All answers** to **No match yet** to see the answers that none of this column's queries has matched, to spot themes you haven't covered yet. It starts with every answer and shrinks after each run (only full runs count, not 20-row tests).
 8. **Download CSV** gives the original file with 3 columns per finished query. Each query's columns sit right after the text column it was run on, including queries on other columns.

@@ -145,32 +145,35 @@ If it asks for your **Email**, just press **Enter**. This only happens the first
 
 You don't need to install everything again. Your key, your saved results and the installed packages stay where they are.
 
-**What's new in this version (1.2.0)**
-- **Query cards side by side:** on a wide screen the cards sit in two columns, and they are slimmer. Test results stay folded until you click them; the sidebar icon on a card shows its rows.
+**What's new in this version (1.2.1)**
+- **Two columns of cards all the time,** also on a laptop screen and at your normal text size. Only a very narrow window shows one column.
+
+**Added in 1.2.0**
+- **Slimmer query cards side by side.** Test results stay folded until you click them; the sidebar icon on a card shows its rows.
 - **No match yet:** at the top of the sidebar, switch from **All answers** to **No match yet** to see the answers that none of this column's queries has matched. It starts with every answer and shrinks after each run, so you can spot themes you haven't covered. (Only full runs count, not 20-row tests.)
 - **Claude runs finish sooner and show what they're doing:** after the bar fills, it now says *Re-checking the rows Claude was unsure about* while it double-checks them, and those re-checks run at the same time.
 
 **How to update**
 1. Stop the app: click the Terminal window running it and press **Control+C** (the Control key, not Command). Close that Terminal window and the app's browser tab.
-2. Put the new zip, **llm-csv-labeler-v1.2.0.zip**, in your **Downloads** folder (no need to unzip it).
+2. Put the new zip, **llm-csv-labeler-v1.2.1.zip**, in your **Downloads** folder (no need to unzip it).
 3. Open a new Terminal window. Paste these lines one at a time and press Enter after each:
    ```
    cd ~/Downloads
    rm -rf llm-csv-labeler
-   unzip -o llm-csv-labeler-v1.2.0.zip
+   unzip -o llm-csv-labeler-v1.2.1.zip
    cd ~/Code/llm-csv-labeler
    ditto ~/Downloads/llm-csv-labeler .
-   ls labeler/theme_coverage.py
+   grep -c "always two" ui/page_style.css
    uv pip install --python .venv -r requirements.txt
    .venv/bin/python -m streamlit run app.py
    ```
    - The second line removes any copy left over from an earlier update, and the third unpacks **only** the new zip (older zips in Downloads are ignored).
    - The fourth line goes to the folder where your app is. If you installed it in **Documents** (Step 1), use `cd ~/Documents/llm-csv-labeler` instead.
    - The fifth line copies the new files over the old ones (the `.` means "this folder"). Your `.env` key, your saved results and the installed packages are kept.
-   - The `ls` line is a check: it should print `labeler/theme_coverage.py`. If it says "No such file", the new files were not copied: check the zip's name in Downloads and repeat from the first line.
+   - The `grep` line is a check: it should print `1`. If it prints `0`, the new files were not copied: check the zip's name in Downloads and repeat from the first line.
    - If Safari already unzipped the file (there's a `llm-csv-labeler` folder in Downloads but no zip), skip the second and third lines.
 
-✅ **You should see:** the app opens as usual. At the top of the sidebar there are two buttons, **All answers** and **No match yet**.
+✅ **You should see:** the app opens as usual, and once you add queries their cards sit in two columns.
 
 ---
 

@@ -30,12 +30,12 @@
   padding-right: 0.25rem;       /* room for the scrollbar */
 }
 
-/* Query cards: two side by side when the query area is wide enough (a big monitor),
-   one per row otherwise. Each card keeps its own height. Change 36rem to adjust when
-   the second column appears. */
+/* Query cards: always two side by side (Alex's choice, also on a laptop screen), each
+   half the query area wide. Only on a phone-narrow window, when a card would be under
+   16rem wide, they fall back to one per row. Each card keeps its own height. */
 [data-testid="stVerticalBlock"].st-key-query_cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(36rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(16rem, calc(50% - 0.6rem)), 1fr));
   align-items: start;
   gap: 1rem;
 }
