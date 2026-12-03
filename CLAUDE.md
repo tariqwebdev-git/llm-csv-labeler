@@ -58,7 +58,7 @@ Query cards are the main focus; top and bottom bars stay fixed: the page is one 
 Approved and paid by Alex on 2026-11-12 (Milestone 2, "Four additional features", $400). **Merged into `dev`** together with his 2 small requests (white sidebar cells, match count on cards) and the Claude confidence method (`docs/claude-confidence-method.md`). Sidebar is highlight-only (`SIDEBAR_FILTER_BUTTONS = False`). Build notes: `docs/milestone-3/`. Keyword rules from Alex: whole words, case ignored, `*` at the end = word starts. Claude checked live with Alex's key on 2026-11-13 (results in `docs/claude-confidence-method.md`). **Released as v1.1.0 on 2026-11-13.**
 
 ## Alex's Milestone 3 (v1.2.0)
-Opened 2026-11-23: Claude re-check progress + faster rounds (free), compact two-column cards (CSS grid on `.st-key-query_cards`, free), sidebar "No match yet" view ($70). Build notes: `docs/milestone-4/` (our folder numbers are one ahead of Alex's milestone numbers).
+Opened 2026-11-23: Claude re-check progress + faster rounds (free), compact two-column cards (CSS grid on `.st-key-query_cards`, free), sidebar "No match yet" view ($70). Build notes: `docs/milestone-4/` (our folder numbers are one ahead of Alex's milestone numbers). **Approved and paid 2026-12-03**; his one fix (cards in two columns all the time, also on a laptop) is v1.2.1.
 
 ## Status
 **Read `docs/project-status.md` at the start of every session** (handover log, what Alex has, what we are waiting on, how to release a zip). Update it when anything is sent to Alex or decided. Build history: `docs/milestone-*/post-development.md`; acceptance: `docs/acceptance-checklist.md` (✅ done, ⏳ needs Alex).

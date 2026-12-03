@@ -83,6 +83,7 @@ Default model `gpt-6-luna` (current, not deprecated as of 2026-11-05). The previ
 | Claude: no silent wait after the bar fills; re-check shows progress | ✅ | `test_recheck_progress_is_reported`; live 40 rows in 2.3 s |
 | Re-check rounds run at the same time, a row never twice in one request | ✅ | `test_recheck_rounds_run_at_the_same_time`, `test_recheck_never_sends_a_row_twice_in_one_request` |
 | Slimmer cards, two columns on wide screens, results folded | ✅ | browser `check_v12` (1920 px: 2 columns, 1100 px: 1), `test_app_ui` stats caption |
+| v1.2.1: two columns all the time, also on a laptop (Alex, 2026-12-03) | ✅ | browser `check_v12` (1280 px: 2 columns, buttons inside the cards); ⏳ Alex on his monitor |
 | "No match yet" view per column, shrinks after each run | ✅ | `tests/test_theme_coverage.py`, `test_no_match_yet_view_starts_full_and_shrinks_after_a_run`; browser 212 → 159 |
 | Update steps can't pick up an older zip | ✅ | `INSTALL-MAC.md` exact zip name + `ls` check; ⏳ Alex's next update |
 
