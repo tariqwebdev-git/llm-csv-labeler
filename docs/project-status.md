@@ -40,6 +40,7 @@ Last updated: 2026-12-03
 | 2026-11-25 | Tariq tested v1.2.0 by hand: all fine. **Released v1.2.0** (`dev` → `staging` → `main`, tag pushed). Zip `output/llm-csv-labeler-v1.2.0.zip`: no internal files, no `INSTALL-MAC.md`, no keys, no Asad/Upwork mentions. Clean install (uv, Python 3.12.10): 140 tests pass and the app starts. Old v1.1.0 zip deleted. Screenshots in `output/checks/`: `v12_wide_two_columns.png`, `v12_narrow_one_column.png`, `v12_recheck_message.png`. (A clean install under a very long Windows path fails on the `anthropic` package's long file names; macOS has no such limit.) |
 | after 2026-11-25 | **v1.2.0 sent to Alex** by Tariq (zip, the guide as a PDF, screenshots, short note). |
 | 2026-12-03 | **Alex approved Milestone 3 and released payment.** One small fix: on his large monitor the cards still start in one column (his text size; Cmd − splits them but is too small to read), and two columns are fine even on his laptop, so "two columns all the time". Reply sent: will do, checked on a laptop size too. Built on `feature/two-columns-always` as **v1.2.1** (`docs/milestone-4/post-development.md`). |
+| 2026-12-03 | Tariq checked v1.2.1 by hand: fine. **Released v1.2.1** (`dev` → `staging` → `main`, tag pushed). Zip `output/llm-csv-labeler-v1.2.1.zip`: no internal files, no `INSTALL-MAC.md`, no keys, no Asad/Upwork mentions. Clean install: 140 tests pass and the app starts. Old v1.2.0 zip deleted. Screenshots: `output/checks/v121_wide_two_columns.png`, `v121_laptop_two_columns.png`. |
 
 ## Alex's environment
 - macOS. **Conda `(base)` is always active** in his Terminal, and his Python setup is "a bit of a mess" (his words).
@@ -54,7 +55,7 @@ Last updated: 2026-12-03
 - Note: the 20-row test that failed did reach OpenAI (it failed while decoding the reply), so it may have cost a fraction of a cent.
 
 ## Waiting on / next steps
-1. **Release v1.2.1** (after Tariq's quick check) and send Alex the zip + `INSTALL-MAC.md` (as a PDF; the update steps name the new zip) + a short note. Then log it here.
+1. **Send v1.2.1 to Alex:** the zip + `INSTALL-MAC.md` (as a PDF; the update steps name the new zip) + 2 screenshots + a short note. Then log it here.
 2. **Waiting for Alex:**
    - feedback on v1.2.0; he deletes the Claude test key once he's happy (it still worked on 2026-11-24)
    - **hosting:** he leans to the Full option; plan it as its own milestone when he confirms (quote under Decisions)
