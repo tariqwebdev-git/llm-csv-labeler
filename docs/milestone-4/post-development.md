@@ -23,5 +23,13 @@
 ## 4. Guide
 `INSTALL-MAC.md` "Getting a new version" and README "Updating": exact zip name, `rm -rf llm-csv-labeler` first, **Control+C** everywhere, `ls labeler/theme_coverage.py` as a check, "What's new in 1.2.0".
 
+## v1.2.1: two columns all the time (2026-12-03)
+Alex approved the milestone and released payment, with one small fix: on his large monitor the cards still started in one column (his text size makes 36rem wide), and two columns are fine for him even on his laptop.
+- `ui/page_style.css`: `repeat(auto-fill, minmax(max(16rem, calc(50% - 0.6rem)), 1fr))`: always two equal columns; one only when a card would be under 16rem (cards area under ~33rem, e.g. a 1100 px window with the sidebar open, or a phone). `0.6rem` (not 0.5) so rounding can never squeeze out the second column.
+- Measured with the sidebar open: 1920 px → 2 × 630 px, 1440 → 2 × 390, 1280 → 2 × 310 (Delete wraps to a second line, nothing overflows), 1100 → 1 column.
+- `check_v12`: now also checks 2 columns at 1280 px and buttons inside the cards (11 checks). Folded results are skipped: their tables keep the old width until opened, then shrink to the card.
+- Trade-off: at 1280 px with the sidebar open, an opened results table is ~245 px wide, so long answers are cut (double-click shows them) and the label columns need a sideways scroll. Closing the sidebar helps. Possible follow-up if Alex finds it cramped: a card with open results spans both columns.
+- Guide and README: "What's new in 1.2.1", zip name, and the update check is now `grep -c "always two" ui/page_style.css` (prints 1).
+
 ## Pending
-- Release v1.2.0 and send Alex the zip + `INSTALL-MAC.md`.
+- Release v1.2.1 and send Alex the zip + `INSTALL-MAC.md` (new zip name in the update steps).

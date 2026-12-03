@@ -1,4 +1,5 @@
-"""v1.2.0 check in Edge: two-column cards on wide windows, one column on narrow ones,
+"""v1.2.0/v1.2.1 check in Edge: two-column cards also on a laptop-sized window (1.2.1), one column
+only when the cards area is phone-narrow,
 slim cards (test results start collapsed), and the sidebar's "No match yet" view.
 Keyword queries only, so it costs nothing. PASS/FAIL per check."""
 import re
@@ -104,10 +105,24 @@ with sync_playwright() as p:
     after = layout(page)
     check("only the query area scrolls (wide)", after["page_scroll"] == 0, str(after))
 
-    page.set_viewport_size({"width": 1100, "height": 800})
+    page.set_viewport_size({"width": 1280, "height": 800})          # a small laptop, sidebar open
     page.wait_for_timeout(1500)
     boxes = card_boxes(page)
-    check("1100 px: one column", len({round(b["x"]) for b in boxes}) == 1, str([round(b["x"]) for b in boxes]))
+    check("1280 px: still two columns", len({round(b["x"]) for b in boxes}) == 2, str([round(b["x"]) for b in boxes]))
+    overflow = page.evaluate("""() => [...document.querySelectorAll('[class*="st-key-card_"]')].flatMap(c => {
+        const r = c.getBoundingClientRect();
+        return [...c.querySelectorAll('button')]          // folded results keep their old width until opened
+            .filter(b => !b.closest('details:not([open])') && b.getBoundingClientRect().right > r.right + 1)
+            .map(b => (b.innerText || b.getAttribute('aria-label') || b.dataset.testid || '?') + ' ' +
+                      Math.round(b.getBoundingClientRect().right) + '>' + Math.round(r.right));
+    })""")
+    check("1280 px: buttons stay inside the cards", not overflow, str(overflow))
+    page.screenshot(path=str(out / "v12_laptop_two_columns.png"))
+
+    page.set_viewport_size({"width": 1100, "height": 800})          # cards area under ~33rem
+    page.wait_for_timeout(1500)
+    boxes = card_boxes(page)
+    check("1100 px with sidebar: one column", len({round(b["x"]) for b in boxes}) == 1, str([round(b["x"]) for b in boxes]))
     page.screenshot(path=str(out / "v12_narrow_one_column.png"))
 
     browser.close()
